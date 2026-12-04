@@ -82,6 +82,16 @@ SQL was used to:
 - Identify underperforming categories and months
 - Prepare summarized tables for dashboard consumption
 
+The analysis covers 8 queries:
+1. Overall business performance (total orders, sales, profit)
+2. Monthly sales and profit trend
+3. State-wise sales performance
+4. High-value but loss-making orders (order value above average with negative profit)
+5. Target vs actual sales by category and month
+6. Performance status of every category-month (Overachieved / Near Target / Underperforming / Critical Underperformance)
+7. Critically underperforming categories (achievement below 50%)
+8. Categories that exceeded their targets
+
 📁 Location:
 - `sql/`
 
@@ -129,6 +139,15 @@ A custom tooltip was designed for **Profit Margin %** to:
 
 ---
 
+## 📏 Definitions & Caveats
+- **Target achievement %** (`achievement_pct`) = actual sales ÷ monthly target, calculated per category and month in the `sales_vs_target` table.
+- **Performance bands**: 100% or above = Overachieved, 80–99% = Near Target, 50–79% = Underperforming, below 50% = Critical Underperformance.
+- **Profit margin %** = total profit ÷ total sales, calculated on aggregated totals (not an average of order-level margins).
+- **Why this matters**: the targets measure revenue only, so a category can hit its sales target and still be unprofitable. Targets and profit should be read side by side.
+- **Caveat**: the dataset is small (roughly 500 orders), so category and state differences are directional, not statistically conclusive.
+
+---
+
 ## 🛠️ Tools & Technologies
 - **Python** (Pandas, NumPy)
 - **SQL**
@@ -140,19 +159,20 @@ A custom tooltip was designed for **Profit Margin %** to:
 
 ## 📂 Repository Structure
 ```
-optiflow-sales-performance-target-analysis/
+optiflow-end-to-end-sales-performance-target-analysis/
 │
-├── assets/ # Dashboard & tooltip screenshots
-├── cleaned_data/ # Cleaned & integrated datasets
-├── notebooks/ # Data cleaning, integration & EDA notebooks
-├── sql/ # SQL queries for analysis
-├── reports/ # Power BI dashboard PDF
-|
+├── assets/             # Dashboard & tooltip screenshots
+├── cleaned_data/       # Cleaned & integrated datasets
+├── notebooks/          # Data cleaning, integration & EDA notebooks
+├── sql/                # SQL queries for analysis
+├── reports/            # Power BI dashboard PDF
+│
 ├── List of Orders.csv
 ├── Order Details.csv
 ├── Sales target.csv
+├── problem statement.txt
 ├── README.md
-├── LICENSE
+└── LICENSE
 ```
 
 ---
@@ -167,4 +187,4 @@ optiflow-sales-performance-target-analysis/
 
 ## 👤 Author
 **Aditya Sharma**  
-Aspiring Data Analyst | Python | SQL | Power BI  
+Aspiring Data Analyst | Python | SQL | Power BI
