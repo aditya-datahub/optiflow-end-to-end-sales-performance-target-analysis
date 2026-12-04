@@ -82,7 +82,7 @@ SQL was used to:
 - Identify underperforming categories and months
 - Prepare summarized tables for dashboard consumption
 
-The analysis covers 8 queries:
+The analysis covers 9 queries:
 1. Overall business performance (total orders, sales, profit)
 2. Monthly sales and profit trend
 3. State-wise sales performance
@@ -91,6 +91,7 @@ The analysis covers 8 queries:
 6. Performance status of every category-month (Overachieved / Near Target / Underperforming / Critical Underperformance)
 7. Critically underperforming categories (achievement below 50%)
 8. Categories that exceeded their targets
+9. Category-wise profit margin
 
 📁 Location:
 - `sql/`
@@ -135,6 +136,8 @@ A custom tooltip was designed for **Profit Margin %** to:
 - Electronics category shows **high monthly volatility**
 - Certain states consistently outperform others
 - Target achievement alone does not guarantee profitability
+- Furniture has the lowest profit margin (1.81%) against 8.03% for Clothing
+- April–September 2018 were loss-making; October 2018–March 2019 were profitable
 - Conditional formatting helps quickly flag **At Risk** and **Needs Attention** segments
 
 ---
